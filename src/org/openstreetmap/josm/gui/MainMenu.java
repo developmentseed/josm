@@ -109,6 +109,9 @@ import org.openstreetmap.josm.actions.UnselectAllAction;
 import org.openstreetmap.josm.actions.UpdateDataAction;
 import org.openstreetmap.josm.actions.UpdateModifiedAction;
 import org.openstreetmap.josm.actions.UpdateSelectionAction;
+//================================= custom actions
+import org.openstreetmap.josm.actions.UpdateTagActionTag;
+//=================================
 import org.openstreetmap.josm.actions.UploadAction;
 import org.openstreetmap.josm.actions.UploadSelectionAction;
 import org.openstreetmap.josm.actions.ViewportFollowToggleAction;
@@ -202,6 +205,10 @@ public class MainMenu extends JMenuBar {
     /** File / Update selection **/
     public final JosmAction updateSelection = new UpdateSelectionAction();
     /** File / Update modified **/
+    //=================================Start
+    public final UpdateTagActionTag updateTagActionTag = new UpdateTagActionTag();
+
+    //=================================
     public final JosmAction updateModified = new UpdateModifiedAction();
     /** File / Upload data **/
     public final JosmAction upload = new UploadAction();
@@ -914,6 +921,11 @@ public class MainMenu extends JMenuBar {
 
         add(helpMenu, help);
         add(helpMenu, about);
+
+        //======================================= start
+        helpMenu.addSeparator();
+        add(helpMenu, updateTagActionTag, true);
+
 
         windowMenu.addMenuListener(menuSeparatorHandler);
 
