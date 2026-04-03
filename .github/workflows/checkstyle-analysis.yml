@@ -14,12 +14,12 @@ jobs:
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v2
+      uses: actions/checkout@ee0669bd1cc54295c223e0bb666b733df41de1c5 # v2
       with:
           fetch-depth: 256
 
     - name: Cache
-      uses: actions/cache@v2.0.0
+      uses: actions/cache@b8204782bbb5f872091ecc5eb9cb7d004e35b1fa # v2.0.0
       with:
         path: |
           ~/.ivy2/cache/
@@ -31,10 +31,10 @@ jobs:
         ant checkstyle
 
     - name: Upload report
-      uses: actions/upload-artifact@v2
+      uses: actions/upload-artifact@82c141cc518b40d92cc801eee768e7aafc9c2fa2 # v2
       with:
         path: checkstyle-josm.xml
 
-    - uses: jwgmeligmeyling/checkstyle-github-action@master
+    - uses: jwgmeligmeyling/checkstyle-github-action@a12be500c097a5cedab881d4785ef9b4a4d3ee6a # master
       with:
         path: '**/checkstyle-josm.xml'
